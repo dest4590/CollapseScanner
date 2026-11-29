@@ -88,6 +88,17 @@ collapsescanner --max-depth 5 --max-strings 5000 mods/
 - **Archive Entry** - Risky embedded scripts, PE/ELF executables, or manifest permission requests.
 - **Unicode Obfuscation** - Non-ASCII character mappings used to obfuscate class, field, or method names.
 
+## Benchmarks
+
+Measured with `target/release/collapsescanner <file> --json` (3-run average, default Rayon threads) on an AMD Ryzen 5 5600X (12 threads), Linux:
+
+| Sample                  | Size     | Archive Entries (`.class`) | Avg Time |
+| ----------------------- | -------- | -------------------------- | -------- |
+| `Astera.jar`            | 2.3 MB   | 1,180 (1,044)              | ~48 ms   |
+| `DeltaClientFabric.jar` | 9.0 MB   | 2,816 (2,498)              | ~106 ms  |
+| `AspectDLC.jar`         | 65.5 MB  | 1,221 (759)                | ~170 ms  |
+| `Dimasik.jar`           | 114.1 MB | 6,368 (2,802)              | ~643 ms  |
+
 ## Build
 
 ```sh
